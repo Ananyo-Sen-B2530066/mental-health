@@ -9,10 +9,13 @@
   "condition_contrasts_between_tests": 200,
   "condition_contrasts_within_holm_sig": 0,
   "condition_contrasts_between_holm_sig": 0,
-  "task_contrasts_within_tests": 200,
-  "task_difference_between_tests": 100,
+  "task_contrasts_within_tests": 0,
+  "task_difference_between_tests": 0,
   "task_contrasts_within_holm_sig": 0,
   "task_difference_between_holm_sig": 0,
+  "task_contrasts_within_not_estimable": 200,
+  "task_difference_between_not_estimable": 100,
+  "task_contrast_note": "Math and reading are separate cohorts. A matched contrast requires the same participants in both tasks.",
   "pairing_method": "cellwise PRE-POST complete pairs (not global complete-case across every metric/condition)",
   "CI_method": "t-based 95% CI for mean change; approximate Fisher-z CI for rank effect sizes. CIs not bootstrap."
 }

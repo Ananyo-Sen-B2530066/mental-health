@@ -1,0 +1,17 @@
+subject_id,status,recordings_loaded,band_power_rows,missing_or_inconsistent_reason,PRE_Activity_events_file,POST_Activity_events_file
+Rc01,EXTRACTED,4,640,,True,True
+Rc02,EXTRACTED,4,640,,True,True
+Rc03,EXTRACTED,4,640,,True,True
+Rc04,EXTRACTED,4,640,,True,True
+Rc05,SKIPPED,0,0,ValueError: PRE_Activity: missing SET (sub-Rc05_ses-1_task-SmartickDataset_run-2_eeg.set); PRE_Activity: missing JSON (sub-Rc05_ses-1_task-SmartickDataset_run-2_eeg.json); PRE_Activity: missing channels.tsv (sub-Rc05_ses-1_task-SmartickDataset_run-2_channels.tsv),False,False
+Rc06,EXTRACTED,4,640,,True,True
+Rc07,EXTRACTED,4,640,,True,True
+Rc08,EXTRACTED,4,640,,True,True
+Rc09,EXTRACTED,4,640,,True,True
+Rc10,EXTRACTED,4,640,,True,True
+Rc11,EXTRACTED,4,640,,True,True
+Rc12,EXTRACTED,4,640,,True,True
+Rc13,SKIPPED,0,0,ValueError: PRE_Activity: missing SET (sub-Rc13_ses-1_task-SmartickDataset_run-2_eeg.set); PRE_Activity: missing JSON (sub-Rc13_ses-1_task-SmartickDataset_run-2_eeg.json); PRE_Activity: missing channels.tsv (sub-Rc13_ses-1_task-SmartickDataset_run-2_channels.tsv),False,False
+Rc14,SKIPPED,0,0,ValueError: PRE_Activity: missing SET (sub-Rc14_ses-1_task-SmartickDataset_run-2_eeg.set); PRE_Activity: missing JSON (sub-Rc14_ses-1_task-SmartickDataset_run-2_eeg.json); PRE_Activity: missing channels.tsv (sub-Rc14_ses-1_task-SmartickDataset_run-2_channels.tsv),False,False
+Rc15,SKIPPED,0,0,RuntimeError: PRE_Baseline: SET could not be loaded (OSError: could not read bytes),False,False
+Rc16,EXTRACTED,4,640,,True,True

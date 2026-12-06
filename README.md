@@ -1,213 +1,50 @@
-# Term Project: Behavioral and EEG Analysis of Learning Difficulties
+# Term project: behavioral and EEG changes in children with learning difficulties
 
-## Project Overview
+**Run first:** [EEG cohort coverage and extraction QC](eeg_cohort_coverage_and_extraction_qc.ipynb). It uses the four saved cohort exports and tells you which children contribute to the EEG results. Then follow the numbered EEG workflow below. **For a presentation without rerunning anything**, open the [executed provenance notebook](eeg_signal_provenance_and_figure_validation.ipynb): it shows the plots, checks the underlying recordings, and explains the PRE imbalance.
 
-This project investigates behavioral performance and
-electroencephalography (EEG) activity in children with reading or
-mathematics learning difficulties. The dataset was collected to study
-children who used assistive technology to strengthen reading and
-mathematics skills. The experimental group used Smartick over a
-three-month period, with a control group available for comparison.
+## Before running
 
-The broader goal is to examine behavioral changes between
-pre-intervention (PRE) and post-intervention (POST) assessments and
-investigate whether EEG activity provides additional information about
-neural patterns associated with those changes.
+Keep the original dataset one directory above `analysis/`: `participants.tsv`, `sub-*/`, `stimuli/`, the electrode-location file, and the five workbooks are inputs. Keep the supplied [cohort exports](eeg_cohort_exports/) under `analysis/`. In a Python Jupyter environment, launch `jupyter lab` **from `analysis/`**. For each notebook listed below, use **Restart Kernel and Run All**, then check the indicated output before continuing. No notebook needs variables from a previous notebook’s kernel.
 
-**Scope note:** This is an interim analysis. The analyses described
-below do not establish that the intervention caused greater improvement
-than the control condition. EEG analyses are ongoing, and no final
-neural findings are claimed.
+The EEG workflow uses NumPy 2+, pandas 2.2+, SciPy, Matplotlib, MNE and statsmodels. For the behavioral notebooks, also install seaborn and openpyxl (Excel input).
 
-## Research Questions
+## EEG: run these notebooks in order
 
-1.  What changes in behavioral and psychometric outcomes are observed
-    between PRE and POST?
-2.  Do multivariate patterns of behavioral change differ between
-    experimental and control groups?
-3.  What EEG features and channel-level patterns can be observed during
-    reading-related tasks?
-4.  Do channel- and event-related EEG patterns appear consistent across
-    children within the same subgroup?
-5.  Are EEG patterns different between PRE and POST, or between
-    experimental and control groups?
-6.  Are EEG changes associated with behavioral changes?
+| Step | Notebook | What to check before continuing |
+|---:|---|---|
+| 1 | [Cohort coverage and extraction QC](eeg_cohort_coverage_and_extraction_qc.ipynb) | In [the cohort audit](outputs/eeg_cohort_audit/), confirm 63 included: math control **15**, math experimental **19**, reading control **12**, reading experimental **17**. |
+| 2 | [Channel power averaging](eeg_step_01_channel_power_averaging.ipynb) | Inspect [channel-aggregation output](outputs/eeg_aggregation_step1/). This summarizes the channel exports; step 3 uses those **original channel exports**, not the averages. |
+| 3 | [Regional power mapping](eeg_step_02_regional_power_mapping.ipynb) | Apply the [channel-to-region mapping](eeg_channel_to_region_mapping.csv). The [regional power table](eeg_roi_step2_outputs/eeg_roi_power_long.csv) should contain **8,000 rows**. This is the input for the group results and figures. |
+| 4 | [Power distribution audit](eeg_step_03a_power_distribution_audit.ipynb) | Generate the [extreme-value flags](eeg_step3A_distribution_audit_outputs/eeg_power_extreme_flags.csv) needed by step 5. |
+| 5 | [Extreme power investigation](eeg_step_03b_extreme_power_investigation.ipynb) | Trace flagged regional values back to contributing channels. A flag identifies a recording to inspect, not a participant to delete. |
+| 6 | [Extreme power sensitivity](eeg_step_03c_extreme_power_sensitivity.ipynb) | Compare PRE–POST changes and pair counts with and without flagged observations in the [sensitivity outputs](eeg_step3C_absolute_power_evaluation_outputs/). |
+| 7 | [Group and session statistics](eeg_group_and_session_statistics.ipynb) | Inspect within-group paired changes separately from experimental-versus-control change tests, including Holm-adjusted p-values. |
+| 8 | [Statistical contrasts and effect sizes](eeg_statistical_contrasts_and_effect_sizes.ipynb) | Read the [finalization summary](eeg_roi_step2_outputs/eeg_phase2_review_fixed_outputs/phase2_finalization_audit_summary.json). Matched math-versus-reading contrasts are **not estimable**: these are different children. |
+| 9 | [Figure 1: baseline relative power](figure_01_baseline_relative_power.ipynb) | Resting-state PRE and POST means for math and reading. |
+| 10 | [Figure 2: activity relative power](figure_02_activity_relative_power.ipynb) | Compare Math Activity 1, Math Activity 2 and Reading Activity. Look at the starting values as well as the POST endpoints. |
+| 11 | [Figure 3: relative power change](figure_03_relative_power_change.ipynb) | Inspect participant-level POST minus PRE differences alongside group summaries. |
+| 12 | [Figure 4: log absolute power](figure_04_log_absolute_power.ipynb) | Compare the absolute-power results with the relative-power figures. All four figure sets are under [phase3_figures/](phase3_figures/). |
+| 13 | [Signal provenance and figure validation](eeg_signal_provenance_and_figure_validation.ipynb) | **Final check:** independently reproduce **1,500 means and their participant counts** across Figures 1–4 from the recordings. Run this after the figure notebooks when rebuilding; it reads their saved summaries. |
 
-These are guiding questions, not results already established.
+## Behavioral and event analyses: a separate track
 
-## Dataset Structure
+These answer different questions from the EEG power figures. They can be reviewed independently. For a project walkthrough, use this order:
 
-The dataset contains 76 children and separates participants into
-reading-difficulty (R) and mathematics-difficulty (M) groups. Each
-domain includes experimental and control subgroups.
+1. [Psychometric PRE–POST analysis](psychometric_pre_post_analysis.ipynb) — start with the workbook scores for all 76 children. Inspect within-group change and the between-group comparison in [results/eda/](results/eda/). The [Python script](psychometric_pre_post_analysis.py) is an alternative entry point, not a second required step.
+2. [Math event timing and response times](math_event_timing_and_response_times.ipynb) — check operation–answer pairing and use the balanced participant summaries for PRE–POST comparisons. Use [results/events_math_corrected/](results/events_math_corrected/) for this notebook’s results.
+3. [Reading event timing and speed](reading_event_timing_and_speed.ipynb) — inspect reading-phase durations and passage assignments in [results/events_reading/](results/events_reading/). Speed estimates depend on the [passage word counts](reading_metadata/reading_text_word_count_metadata.csv); they remain provisional until manually verified.
 
--   **Sessions:** `ses-1` corresponds to PRE and `ses-2` corresponds to
-    POST.
--   **File format:** EEG recordings are stored as EEGLAB `.set` files.
--   **Reading recordings:** `run-1` is resting state; `run-2` is the
-    reading/comprehension task.
--   **Mathematics recordings:** `run-1` is resting state; `run-2` and
-    `run-3` are arithmetic task blocks.
--   **Intervention:** The experimental group used Smartick for three
-    months; the control group did not.
+## Raw extraction and optional notebooks
 
-The dataset also includes psychometric/behavioral information. Reading
-outcomes include orthographic errors, phonological errors, reading
-speed, comprehension and selective attention. Mathematics outcomes
-include WRAT-4, hits/accuracy, reaction time and selective attention.
-Demographic or background variables include group, gender, age and IQ.
+- **If rebuilding a cohort export:** use [math control extraction](math_control_eeg_extraction.ipynb), [reading control extraction](reading_control_eeg_extraction.ipynb), or [reading experimental extraction](reading_experimental_eeg_extraction.ipynb) for that cohort, then restart at EEG step 1. These notebooks write cohort files. The reading-control notebook also contains a single-subject demonstration configured for `Rc15`, whose recordings are incomplete. There is **no separately configured math-experimental extraction notebook** in this submission: use its saved export for the four-cohort workflow. Step 13 checks that cohort against its raw recordings too.
+- **To inspect individual recordings:** use the [EEGLAB recording viewer](eeg_recording_viewer.ipynb) or the [reading baseline/activity walkthrough](legacy_reading_baseline_and_activity_viewer.ipynb). The [exploratory EEG pipeline](eeg_dataset_exploration.ipynb) has its own preprocessing and pilot settings; its outputs are separate from the numbered workflow.
+- **To inspect table similarity:** use the [EEG and psychometric table audit](eeg_and_psychometric_table_integrity_audit.ipynb). The [saved audit](table_integrity_audit_outputs/) describes the pre-reorganization snapshot: its `Results/` paths refer to today’s `eeg_cohort_exports/`. Similarity flags alone do not establish duplication of an EEG signal.
 
-EEG data quality varies across files. Some recordings are flagged as
-having inconsistent quality, and some are unavailable because of
-technical problems. These issues need to be considered in preprocessing
-and analysis.
+## Current progress and interpretation
 
-## Work Completed So Far
+The four EEG figure sets have been generated and checked against the recordings. All 63 plotted participants have readable PRE and POST runs for every required condition. One additional participant (`Mc21`) has readable signals but missing required metadata. Its PRE Math Activity 1 signal is identical to `Me17`’s under a different source label. Only `Me17` was plotted; double counting does not explain Figure 2.
 
-### Behavioral and Statistical Analysis
-
--   Reviewed the available behavioral and psychometric variables.
--   Investigated PRE--POST changes.
--   Compared experimental and control groups.
--   Created plots showing standardized PRE--POST changes across
-    individual outcomes.
--   Conducted within-group multivariate tests using Hotelling's
-    T-squared for reading and mathematics.
--   Conducted multivariate comparisons of experimental versus control
-    change patterns and visualized participant change patterns using
-    PCA.
-
-### Current Statistical Findings
-
-The current within-group Hotelling's T-squared results indicate
-statistically significant joint PRE--POST changes in both groups for
-both domains:
-
-  ------------------------------------------------------------------------
-  Domain                Group                             Reported p-value
-  --------------------- --------------------- ----------------------------
-  Mathematics           Control                                     0.0009
-
-  Mathematics           Experimental           Displayed as 0.0000; verify
-                                                       the unrounded value
-
-  Reading               Control                                     0.0002
-
-  Reading               Experimental                                0.0015
-  ------------------------------------------------------------------------
-
-The current between-group MANOVA comparisons of multivariate change
-vectors were not statistically significant:
-
-  Domain          Reported p-value
-  ------------- ------------------
-  Mathematics               0.3772
-  Reading                   0.5030
-
-These findings should be interpreted carefully. Significant within-group
-PRE--POST change does not demonstrate that Smartick caused the change.
-The between-group tests did not establish a statistically significant
-difference in multivariate change patterns. Nonsignificance also does
-not establish that the groups are equivalent or that there is no
-intervention effect.
-
-Before reporting these analyses as final, verify the test
-implementation, assumptions, handling of missing data, and exact
-unrounded p-values in the analysis code.
-
-## EEG Data Inspection
-
-An example reading-task EEG file inspected during the project had the
-following properties:
-
--   **Channels:** 32
--   **Sampling frequency:** 256 Hz
--   **Duration:** approximately 184.28 seconds
--   **Samples:** 47,177
--   **Format:** EEGLAB `.set`
-
-The channel names extracted from that file were:
-
-`FP1, FP2, F7, F3, Fz, F4, F8, FT10, FT9, T7, FC5, C3, FC1, FC2, FC6, C4, Cz, CP1, CP5, TP9, CP2, CP6, TP10, T8, P7, P3, Pz, P4, P8, O1, Oz, O2`
-
-These properties describe the inspected example file and should not
-automatically be assumed for every recording without checking.
-
-## EEG Analysis Plan
-
-The EEG work is intended to progress from individual recordings to
-group-level comparisons.
-
-1.  **Inspect individual recordings.** Load and visualize EEG signals
-    and review recording quality.
-2.  **Examine channels.** Investigate channel-level behavior without
-    assuming in advance which channels will be informative.
-3.  **Examine task events.** Align analysis with available event markers
-    and inspect signal behavior around relevant events.
-4.  **Explore EEG features.** Candidate features may include time-domain
-    characteristics (such as amplitude and variability),
-    frequency-domain measures (such as spectral power), and
-    time--frequency changes around events. These are features under
-    consideration, not all confirmed or finalized.
-5.  **Compare participants within subgroups.** Determine whether
-    observed patterns recur across children in the same domain and
-    experimental/control subgroup.
-6.  **Compare experimental and control groups.** Evaluate group
-    differences using appropriate statistical methods.
-7.  **Compare PRE and POST.** Investigate whether EEG features or
-    patterns differ between sessions.
-8.  **Relate EEG to behavioral change.** Where data quality and sample
-    size permit, examine associations between EEG changes and changes in
-    behavioral performance.
-
-The current methodological principle is to inspect individual and
-channel-level responses around task events before deciding which
-patterns can be meaningfully summarized across participants.
-
-## Planned Work
-
--   Continue validating EEG file loading, event information and channel
-    metadata.
--   Review data quality and missing recordings before group comparisons.
--   Finalize a defensible set of EEG features and analysis windows.
--   Inspect individual-channel and event-related patterns.
--   Assess whether patterns are reproducible within each subgroup.
--   Compare PRE--POST and experimental--control patterns.
--   Relate EEG results to behavioral outcomes where appropriate.
--   Document statistical methods, assumptions, effect estimates and
-    uncertainty.
-
-## Interpretation and Limitations
-
--   Behavioral change and intervention-specific effects are different
-    questions.
--   Within-group PRE--POST significance alone does not establish a
-    causal intervention effect.
--   PCA plots are visual summaries; PCA axes are combinations of
-    variables and are not direct measures of improvement.
--   Nonsignificant between-group tests do not prove equivalence.
--   EEG is high-dimensional, and individual variability, recording
-    quality, missing data, event timing and multiple comparisons need to
-    be considered.
--   Reading and mathematics should initially be analyzed separately
-    because their tasks and behavioral outcomes differ.
--   No specific brain region, channel, frequency band or neural
-    mechanism is claimed to explain improvement until the analysis
-    supports that conclusion.
-
-## Project Narrative
-
-The project follows this progression:
-
-**Behavioral description → within-group PRE--POST analysis →
-experimental--control comparison → EEG file and channel inspection →
-event- and feature-level EEG analysis → subgroup and session comparisons
-→ brain--behavior relationships.**
-
-The behavioral analysis characterizes whether and how measured
-performance changes. The EEG analysis is intended to investigate neural
-activity patterns associated with those changes, without assuming in
-advance that a particular pattern or intervention effect will be found.
+The experimental PRE gap is already present in the recordings and is concentrated in a range of original source IDs. The audit establishes where the pattern appears, not why it occurred. Resolving its cause and the duplicate’s ownership requires source provenance. The reported behavioral between-group comparisons of change were not significant (math *p* = 0.3772; reading *p* = 0.5030). Neither convergence in the EEG plots nor change within a group establishes an intervention effect.
 
 ## Dataset Reference
 
@@ -223,18 +60,3 @@ Dataset page: https://nemar.org/dataset/on006260
 Associated paper: *Enhancing learning skills in children by using
 assistive technology: A psychophysiological database.*
 https://pmc.ncbi.nlm.nih.gov/articles/PMC12522821/
-
-**Citation note:** Verify the associated paper's full bibliographic
-details (including publication year, journal, and DOI) against the
-publisher record before submitting a final report.
-
-## Repository Contents
-
-Update this section to match the actual files in your project
-repository.
-
--   `README.md` --- project overview, progress and analysis plan.
--   Behavioral/statistical analysis scripts and figures.
--   EEG loading, inspection and visualization scripts.
--   EEG feature extraction and comparison scripts (as developed).
--   Presentation slides and supporting figures.

@@ -1,0 +1,5 @@
+task,group,participants_in_processing_summary,participants_EXTRACTED,participants_SKIPPED,participants_in_results,result_rows,sessions,conditions,unique_channels,unique_bands,channel_count_values,missing_absolute_power,missing_relative_power,duplicate_key_rows,summary_extracted_not_in_results,results_not_summary_extracted
+Math,Control,22,15,7,15,14400,ses-1;ses-2,Activity1;Activity2;Baseline,32,5,32,0,0,0,,
+Math,Experiment,19,19,0,19,18240,ses-1;ses-2,Activity1;Activity2;Baseline,32,5,32,0,0,0,,
+Reading,Control,16,12,4,12,7680,ses-1;ses-2,Activity;Baseline,32,5,32,0,0,0,,
+Reading,Experiment,19,17,2,17,10880,ses-1;ses-2,Activity;Baseline,32,5,32,0,0,0,,

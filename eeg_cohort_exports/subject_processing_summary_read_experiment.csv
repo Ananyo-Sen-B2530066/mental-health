@@ -1,0 +1,20 @@
+subject_id,status,recordings_loaded,band_power_rows,missing_or_inconsistent_reason,PRE_Activity_events_file,POST_Activity_events_file
+Re01,EXTRACTED,4,640,,True,True
+Re02,SKIPPED,0,0,ValueError: PRE_Activity: missing SET (sub-Re02_ses-1_task-SmartickDataset_run-2_eeg.set); PRE_Activity: missing JSON (sub-Re02_ses-1_task-SmartickDataset_run-2_eeg.json); PRE_Activity: missing channels.tsv (sub-Re02_ses-1_task-SmartickDataset_run-2_channels.tsv),False,False
+Re03,EXTRACTED,4,640,,True,True
+Re04,EXTRACTED,4,640,,True,True
+Re05,EXTRACTED,4,640,,True,True
+Re06,SKIPPED,0,0,ValueError: PRE_Activity: missing SET (sub-Re06_ses-1_task-SmartickDataset_run-2_eeg.set); PRE_Activity: missing JSON (sub-Re06_ses-1_task-SmartickDataset_run-2_eeg.json); PRE_Activity: missing channels.tsv (sub-Re06_ses-1_task-SmartickDataset_run-2_channels.tsv),False,False
+Re07,EXTRACTED,4,640,,True,True
+Re08,EXTRACTED,4,640,,True,True
+Re09,EXTRACTED,4,640,,True,True
+Re10,EXTRACTED,4,640,,True,True
+Re11,EXTRACTED,4,640,,True,True
+Re12,EXTRACTED,4,640,,True,True
+Re13,EXTRACTED,4,640,,True,True
+Re14,EXTRACTED,4,640,,True,True
+Re15,EXTRACTED,4,640,,True,True
+Re16,EXTRACTED,4,640,,True,True
+Re17,EXTRACTED,4,640,,True,True
+Re18,EXTRACTED,4,640,,True,True
+Re19,EXTRACTED,4,640,,True,True

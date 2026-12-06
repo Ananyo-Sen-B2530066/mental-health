@@ -1,0 +1,7 @@
+timepoint,reading_id,passage_title,word_count,count_status,source_file,manually_verified
+PRE,R1,Ser hormiga,201,PROVISIONAL_OCR,Reading/PRE_Reading1/Reading1.png,False
+PRE,R2,Limpiando el cuarto,190,PROVISIONAL_OCR,Reading/PRE_Reading2/Reading2.png,False
+PRE,R3,El año nuevo chino,229,PROVISIONAL_OCR,Reading/PRE_Reading3/Reading3.png,False
+POST,R1,Mi nueva familia,197,PROVISIONAL_OCR,Reading/POST_Reading1/Reading1.png,False
+POST,R2,Mi hermana mayor,169,PROVISIONAL_OCR,Reading/POST_Reading2/Reading2.png,False
+POST,R3,Acampar,182,PROVISIONAL_OCR,Reading/POST_Reading3/Reading3.png,False

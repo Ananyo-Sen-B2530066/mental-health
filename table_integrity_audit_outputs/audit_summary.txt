@@ -1,0 +1,13 @@
+EEG + PSYCHOMETRIC DATA INTEGRITY AUDIT
+========================================
+Tables scanned: 191
+Total rows: 302815
+Exact duplicate rows (within files): 0
+Byte-identical files flagged: 6
+High numeric row similarity pairs: 2410553
+High participant fingerprint similarity pairs: 5834
+Numeric outlier/constant flags: 109992
+
+CAUTION: Flags require manual review and source/provenance confirmation.
+They are not proof of copied, fabricated, or scrapped data.
+No source files were modified or deleted.
